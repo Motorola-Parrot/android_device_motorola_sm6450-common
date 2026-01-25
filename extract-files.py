@@ -97,10 +97,6 @@ blob_fixups: blob_fixups_user_type = {
             b'BluetoothAudioSession14GetAudioConfigEv', 
             b'BluetoothAudioSession14GetAudioConfV4Ev',
         ),
-    (
-        'vendor/lib64/soundfx/libbundleaidl.so',
-    ): blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
     'vendor/lib64/libperfgluelayer.so': blob_fixup()
         .sig_replace('87 08 00 94', '1F 20 03 D5'),
 }  # fmt: skip
