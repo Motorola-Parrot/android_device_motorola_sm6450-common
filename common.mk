@@ -36,6 +36,7 @@ PRODUCT_PACKAGES += \
     libagm_mixer_plugin \
     libagm_pcm_plugin \
     libagmipcservice \
+    libaudio_aidl_conversion_common_ndk \
     libaudiochargerlistener \
     libbatterylistener \
     libfmpal \
