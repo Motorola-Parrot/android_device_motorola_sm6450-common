@@ -68,7 +68,7 @@ vendor/lib64/soundfx/libreverbaidl.so;DISABLE_DEPS
 vendor/lib64/soundfx/libvisualizeraidl.so;DISABLE_DEPS
 vendor/lib64/soundfx/libvolumelistener.so;DISABLE_DEPS
 
-# Bluetooth - from pdx257 72.1.A.2.127
+# Bluetooth - from pdx257 72.2.A.2.58
 vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti|26260568432049745737e7e5a4eb38d2260579d4
 vendor/etc/init/android.hardware.bluetooth@aidl-service-qti.rc|aba655e902c490e552af8e3a41177c8d98748ac2
 vendor/etc/vintf/manifest/bluetooth_hci.xml|13a5f20e77b01b8f78b916c6efbb4cf6bafa8205
@@ -85,14 +85,14 @@ vendor/lib64/libsoc_helper.so|fe54074bf6d9e37cd2c8c076a43e74f09526ba8a
 vendor/lib64/vendor.qti.hardware.bluetooth_sar-V1-ndk.so|50c9ea0a88b168727957fb88e682c7a2afaed779
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so|856786a9216b9679604906cbc3875dc2f0f64660
 
-# Bluetooth (A2DP) - from pdx257 72.1.A.2.127
+# Bluetooth (A2DP) - from pdx257 72.2.A.2.58
+vendor/lib64/btaudio_offload_if.so|cc0ccac16adef3d3e86a84c03d0f04b803d5977a
 vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so|f7493d5079e037f101e5b6499b0d039b71536394
-vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so;DISABLE_CHECKELF|87a698117c392c2cc30ac012a56d25da734cc546
+vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so;DISABLE_CHECKELF|cce6dceaf3dd2db608541decf7e1f2526872734f
 vendor/lib64/hw/audio.bluetooth_qti.default.so|6f43000b9018af2facb494c601359d9f1883457c
-vendor/lib64/btaudio_offload_if.so|005226ff201c489927125121f456321d7ed67c50
-vendor/lib64/libbluetooth_audio_session_aidl_qti.so|7f768cf5d445e190e15bdb2b5250f6375b27a921
-vendor/lib64/libbluetooth_audio_session_qti.so|daf4f92df85699d34f16cac19753be91f13e6a02
-vendor/lib64/libbluetooth_audio_session_qti_2_1.so|1c2e6518d0df6fbb4698cfe9bf7fc9d701183191
+vendor/lib64/libbluetooth_audio_session_aidl_qti.so|4bd95339584339e61ab96b9584768e45bb17e5cd
+vendor/lib64/libbluetooth_audio_session_qti.so|4c83f18d9fa7f222088db611e8abcde93b271d9c
+vendor/lib64/libbluetooth_audio_session_qti_2_1.so|4b1abcffd15b53aff18c2e484492f21f636faa23
 
 # CACert
 vendor/app/CACertService/CACertService.apk
