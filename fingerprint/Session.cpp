@@ -20,16 +20,31 @@ ndk::ScopedAStatus Session::revokeChallenge(int64_t challenge) {
 
 ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
                                    std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->enroll(hat, out);
+    mController->startOperation();
+    auto ret = mSession->enroll(hat, out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->authenticate(operationId, out);
+    mController->startOperation();
+    auto ret = mSession->authenticate(operationId, out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::detectInteraction(std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->detectInteraction(out);
+    mController->startOperation();
+    auto ret = mSession->detectInteraction(out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::enumerateEnrollments() {
@@ -53,7 +68,7 @@ ndk::ScopedAStatus Session::resetLockout(const HardwareAuthToken& hat) {
 }
 
 ndk::ScopedAStatus Session::close() {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mSession->close();
 }
 
@@ -77,18 +92,33 @@ ndk::ScopedAStatus Session::onUiReady() {
 ndk::ScopedAStatus Session::authenticateWithContext(int64_t operationId,
                                                     const OperationContext& context,
                                                     std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->authenticateWithContext(operationId, context, out);
+    mController->startOperation();
+    auto ret = mSession->authenticateWithContext(operationId, context, out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::enrollWithContext(const HardwareAuthToken& hat,
                                               const OperationContext& context,
                                               std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->enrollWithContext(hat, context, out);
+    mController->startOperation();
+    auto ret = mSession->enrollWithContext(hat, context, out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::detectInteractionWithContext(
         const OperationContext& context, std::shared_ptr<ICancellationSignal>* out) {
-    return mSession->detectInteractionWithContext(context, out);
+    mController->startOperation();
+    auto ret = mSession->detectInteractionWithContext(context, out);
+    if (!ret.isOk()) {
+        mController->endOperation();
+    }
+    return ret;
 }
 
 ndk::ScopedAStatus Session::onPointerDownWithContext(const PointerContext& context) {

@@ -13,6 +13,7 @@
 
 using aidl::android::hardware::biometrics::fingerprint::Fingerprint;
 using aidl::android::hardware::biometrics::fingerprint::IFingerprint;
+using aidl::android::hardware::biometrics::fingerprint::PanelController;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(4);
@@ -27,6 +28,8 @@ int main() {
     // Exit when the stock HAL dies so init restarts us against the new instance.
     ndk::ScopedAIBinder_DeathRecipient deathRecipient(AIBinder_DeathRecipient_new([](void*) {
         LOG(ERROR) << "Stock fingerprint HAL died, exiting";
+        // Don't leave the panel in HBM, the driver ignores backlight updates while it is on.
+        PanelController::forceOff();
         exit(EXIT_FAILURE);
     }));
     CHECK_EQ(AIBinder_linkToDeath(stock->asBinder().get(), deathRecipient.get(), nullptr),

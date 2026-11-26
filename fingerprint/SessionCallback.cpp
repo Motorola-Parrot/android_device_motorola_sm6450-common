@@ -24,19 +24,23 @@ ndk::ScopedAStatus SessionCallback::onAcquired(AcquiredInfo info, int32_t vendor
 }
 
 ndk::ScopedAStatus SessionCallback::onError(Error error, int32_t vendorCode) {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onError(error, vendorCode);
 }
 
 ndk::ScopedAStatus SessionCallback::onEnrollmentProgress(int32_t enrollmentId,
                                                          int32_t remaining) {
-    mController->disableHighBrightFod();
+    if (remaining == 0) {
+        mController->endOperation();
+    } else {
+        mController->disableHighBrightFod();
+    }
     return mCb->onEnrollmentProgress(enrollmentId, remaining);
 }
 
 ndk::ScopedAStatus SessionCallback::onAuthenticationSucceeded(int32_t enrollmentId,
                                                               const HardwareAuthToken& hat) {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onAuthenticationSucceeded(enrollmentId, hat);
 }
 
@@ -46,12 +50,12 @@ ndk::ScopedAStatus SessionCallback::onAuthenticationFailed() {
 }
 
 ndk::ScopedAStatus SessionCallback::onLockoutTimed(int64_t durationMillis) {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onLockoutTimed(durationMillis);
 }
 
 ndk::ScopedAStatus SessionCallback::onLockoutPermanent() {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onLockoutPermanent();
 }
 
@@ -60,7 +64,7 @@ ndk::ScopedAStatus SessionCallback::onLockoutCleared() {
 }
 
 ndk::ScopedAStatus SessionCallback::onInteractionDetected() {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onInteractionDetected();
 }
 
@@ -83,7 +87,7 @@ ndk::ScopedAStatus SessionCallback::onAuthenticatorIdInvalidated(int64_t newAuth
 }
 
 ndk::ScopedAStatus SessionCallback::onSessionClosed() {
-    mController->disableHighBrightFod();
+    mController->endOperation();
     return mCb->onSessionClosed();
 }
 
