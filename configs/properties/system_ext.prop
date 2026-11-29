@@ -25,8 +25,5 @@ ro.qcom.ims.use_moto_vt_ext=true
 # QVA
 ro.vendor.qti.va_aosp.support=1
 
-# Radio
-telephony.lteOnCdmaDevice=1
-
 # Sensors
 persist.vendor.sensors.enable.mag_filter=true
