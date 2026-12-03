@@ -125,6 +125,7 @@ persist.vendor.qcom.bluetooth.twsp_state.enabled=false
 ro.bluetooth.a2dp_offload.supported=true
 ro.vendor.bluetooth.btconfigstore=false
 ro.vendor.bluetooth.csip_qti=true
+ro.vendor.bt.bdaddr_path=/data/vendor/bluetooth/bdaddr
 
 # Camera
 camera.disable_zsl_mode=1
