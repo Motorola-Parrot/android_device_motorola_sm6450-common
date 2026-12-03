@@ -273,6 +273,9 @@ on post-fs-data
 
     mkdir /data/vendor/ramdump 0771 root system
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    write /data/vendor/bluetooth/bdaddr ${ro.boot.btmacaddr}
+    chown bluetooth bluetooth /data/vendor/bluetooth/bdaddr
+    chmod 0440 /data/vendor/bluetooth/bdaddr
     mkdir /data/vendor/ramdump/bluetooth 0770 bluetooth bluetooth
 
     # Create the directories used by the Wireless subsystem
