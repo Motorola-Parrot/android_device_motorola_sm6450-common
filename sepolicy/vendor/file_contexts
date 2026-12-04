@@ -9,3 +9,5 @@
 # NFC
 /(vendor|system/vendor)/bin/hw/android\.hardware\.secure_element-service\.thales u:object_r:hal_secure_element_default_exec:s0
 
+# Weaver
+/vendor/bin/hw/android\.hardware\.weaver2-service\.nxp    u:object_r:vendor_hal_weaver_default_exec:s0
