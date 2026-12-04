@@ -1,0 +1,2 @@
+# Bluetooth
+type vendor_proc_bt_mac, fs_type, proc_type;
