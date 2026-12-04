@@ -1,3 +1,6 @@
+# Bluetooth
+genfscon proc /config/bt_mac    u:object_r:vendor_proc_bt_mac:s0
+
 # Extcon
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:sysfs_extcon:s0
 

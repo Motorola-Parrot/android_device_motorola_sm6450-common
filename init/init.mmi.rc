@@ -134,6 +134,10 @@ on post-fs-data
     setprop ro.product.brand_for_attestation ${ro.product.vendor.brand}
     setprop ro.product.name_for_attestation ${ro.product.vendor.name}
 
+    # Factory BD address for the Bluetooth HAL
+    chown root bluetooth /proc/config/bt_mac/ascii
+    chmod 0440 /proc/config/bt_mac/ascii
+
     # Setup folders for security
     mkdir /mnt/vendor/persist/security 02770 drmrpc drmrpc
     mkdir /data/vendor/dbvc 0750 vendor_tcmd shell
