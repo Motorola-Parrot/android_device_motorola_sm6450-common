@@ -1,0 +1,4 @@
+# Bluetooth
+allow vendor_init vendor_proc_hw:dir search;
+allow vendor_init vendor_proc_bt_mac:dir search;
+allow vendor_init vendor_proc_bt_mac:file { getattr setattr };

@@ -1,2 +1,0 @@
-# Bluetooth MAC address from the bootloader
-ro.boot.btmacaddr    u:object_r:vendor_bluetooth_prop:s0 exact string
