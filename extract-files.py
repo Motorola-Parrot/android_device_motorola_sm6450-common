@@ -65,6 +65,8 @@ blob_fixups: blob_fixups_user_type = {
             r'(PROCESS_NAME=slim_daemon\nPROCESS_ARGUMENT=\nPROCESS_STATE=)ENABLED',
             r'\1DISABLED',
         ),
+    'vendor/etc/seccomp_policy/qcrilnr@2.0.policy': blob_fixup()
+        .add_line_if_missing('execveat: 1'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
     (
