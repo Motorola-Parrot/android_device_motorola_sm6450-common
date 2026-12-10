@@ -14,5 +14,10 @@
   {
     "repository": "PixelOS-AOSP/android_hardware_motorola",
     "target_path": "hardware/motorola"
+  },
+  {
+    "remote": "gitlab",
+    "repository": "NoPrincessHere/proprietary_vendor_motorola_sm6450-common",
+    "target_path": "vendor/motorola/sm6450-common"
   }
 ]
