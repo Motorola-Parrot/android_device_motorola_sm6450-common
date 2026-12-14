@@ -1,2 +1,8 @@
 # Bluetooth
 type vendor_proc_bt_mac, fs_type, proc_type;
+
+# Touchscreen
+type vendor_sysfs_touch_reflash, fs_type, sysfs_type;
+
+# UFS
+type vendor_sysfs_ufs_discard, fs_type, sysfs_type;

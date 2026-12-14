@@ -1,0 +1,2 @@
+# init.rc sets the discard limit through /dev/sys/block/by-name/rootdisk.
+allow init vendor_sysfs_ufs_discard:file { open write };

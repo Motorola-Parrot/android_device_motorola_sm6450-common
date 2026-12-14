@@ -1,8 +1,29 @@
 # Bluetooth
 genfscon proc /config/bt_mac    u:object_r:vendor_proc_bt_mac:s0
 
+# Display
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelDeclare u:object_r:vendor_sysfs_graphics:s0
+
 # Extcon
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd937x-codec/extcon u:object_r:sysfs_extcon:s0
 
+# RGB LEDs
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-05/c42d000.spmi:qcom,pm6150l@5:qcom,leds@d000/leds/blue/brightness u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-05/c42d000.spmi:qcom,pm6150l@5:qcom,leds@d000/leds/green/brightness u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-05/c42d000.spmi:qcom,pm6150l@5:qcom,leds@d000/leds/red/brightness u:object_r:sysfs_leds:s0
+
+# Touchscreen
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/buildid u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/doreflash u:object_r:vendor_sysfs_touch_reflash:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/flashprog u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/panel_supplier u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/poweron u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.spi/spi_master/spi1/spi1.0/productinfo u:object_r:vendor_sysfs_touchpanel:s0
+
+# UFS userdata LUN
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/discard_max_bytes u:object_r:vendor_sysfs_ufs_discard:s0
+
 # Wakeup
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-00/c42d000.spmi:qcom,pmk8350@0:pon@1300/c42d000.spmi:qcom,pmk8350@0:pon@1300:pwrkey/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-00/c42d000.spmi:qcom,pmk8350@0:pon@1300/c42d000.spmi:qcom,pmk8350@0:pon@1300:resin/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink_log/soc:qcom,pmic_glink_log:qcom,bm_adsp_ulog/wakeup u:object_r:sysfs_wakeup:s0

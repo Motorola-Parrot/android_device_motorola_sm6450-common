@@ -1,0 +1,2 @@
+# init.mmi.touch.sh checks for the reflash interface before reading the touch ID.
+allow vendor_init_touch vendor_sysfs_touch_reflash:file getattr;
