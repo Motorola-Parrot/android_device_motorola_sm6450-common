@@ -1,0 +1,23 @@
+[
+  {
+    "repository": "PixelOS-Devices/android_kernel_motorola_sm6450",
+    "target_path": "kernel/motorola/sm6450"
+  },
+  {
+    "repository": "PixelOS-Devices/android_kernel_motorola_sm6450-modules",
+    "target_path": "kernel/motorola/sm6450-modules"
+  },
+  {
+    "repository": "PixelOS-Devices/android_kernel_motorola_sm6450-devicetrees",
+    "target_path": "kernel/motorola/sm6450-devicetrees"
+  },
+  {
+    "repository": "PixelOS-AOSP/android_hardware_motorola",
+    "target_path": "hardware/motorola"
+  },
+  {
+    "remote": "gitlab",
+    "repository": "NoPrincessHere/proprietary_vendor_motorola_sm6450-common",
+    "target_path": "vendor/motorola/sm6450-common"
+  }
+]
