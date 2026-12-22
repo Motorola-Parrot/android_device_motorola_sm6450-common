@@ -19,17 +19,13 @@ vendor/lib/rfsa/adsp/libarc_htp_driver_skel.so
 vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
 
 # Audio
-vendor/lib64/hw/libaudiocorehal.default.so;DISABLE_DEPS;REQUIRED=manifest_audiocorehal_default.xml
-vendor/lib64/hw/libaudiocorehal.qti.so;DISABLE_DEPS
-vendor/lib64/hw/libaudioeffecthal.qti.so;DISABLE_DEPS;REQUIRED=audioeffectservice_qti.xml
 vendor/lib64/libadm.so
 vendor/lib64/libar-pal.so
 vendor/lib64/libaualgo_azp_component.so
 vendor/lib64/libaualgo_azp_wrapper.so
 vendor/lib64/libaualgo_foundation.so
 vendor/lib64/libaudio_log_utils.so
-vendor/lib64/libaudioplatformconverter.qti.so;DISABLE_DEPS
-vendor/lib64/libaudioserviceexampleimpl.so;DISABLE_DEPS
+vendor/lib64/libaudioserviceexampleimpl.so:vendor/lib64/libaudioserviceexampleimpl_vendor.so;DISABLE_DEPS;FIX_SONAME
 vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
 vendor/lib64/libcapiv2uvvendor.so
@@ -71,7 +67,7 @@ vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so|856786a9216b9679604906cbc3875dc
 # Bluetooth (A2DP) - from pdx257 72.2.A.2.58
 vendor/lib64/btaudio_offload_if.so|cc0ccac16adef3d3e86a84c03d0f04b803d5977a
 vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so|f7493d5079e037f101e5b6499b0d039b71536394
-vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so;DISABLE_CHECKELF|cce6dceaf3dd2db608541decf7e1f2526872734f
+vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so;DISABLE_DEPS|cce6dceaf3dd2db608541decf7e1f2526872734f
 vendor/lib64/hw/audio.bluetooth_qti.default.so|6f43000b9018af2facb494c601359d9f1883457c
 vendor/lib64/libbluetooth_audio_session_aidl_qti.so|4bd95339584339e61ab96b9584768e45bb17e5cd
 vendor/lib64/libbluetooth_audio_session_qti.so|4c83f18d9fa7f222088db611e8abcde93b271d9c
