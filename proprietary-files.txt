@@ -20,7 +20,6 @@ vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
 
 # Audio
 vendor/lib64/libadm.so
-vendor/lib64/libar-pal.so
 vendor/lib64/libaualgo_azp_component.so
 vendor/lib64/libaualgo_azp_wrapper.so
 vendor/lib64/libaualgo_foundation.so
