@@ -90,7 +90,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libsensorndkbridge.so': blob_fixup()
         .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so'),
     (
-       'vendor/etc/media_codecs_parrot_v0.xml',
+        'vendor/etc/media_codecs_parrot_v0.xml', 
+        'vendor/etc/media_codecs_parrot_v1.xml',
+        'vendor/etc/media_codecs_parrot_v2.xml', 
+        'vendor/etc/media_codecs_parrot_v3.xml',
     ): blob_fixup()
         .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio|dolby_audio).+\n', ''),
     'vendor/lib64/libaudioserviceexampleimpl_vendor.so': blob_fixup()
